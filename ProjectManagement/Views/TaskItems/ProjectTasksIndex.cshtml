@@ -1,0 +1,91 @@
+﻿@* @model IEnumerable<TaskItem>
+@{
+    ViewData["Title"] = "ProjectTasksIndex";
+}
+
+<h1>ProjectTasksIndex</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Task Title</th>
+                    <th>Description</th>
+                    <th>Assigned User</th>
+                    <th class="align-content-lg-end">Admin </th>
+                    <th class="align-content-lg-start">Actions</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        
+                        <td class="align-middle fw-bold">@t.Title</td>
+                        <td class="align-middle fw-bold">@t.Description</td>
+                        <td class="align-middle fw-bold">@t.user.FullName</td>
+                        <td class=" fw-bold">  <a asp-controller="TaskItems" asp-action="AdminEdit" asp-route-id="@t.Id" class="btn btn-outline-secondary"> Edit Task</a> </td>
+                        <td class=" fw-bold">  <a asp-controller="TaskItems" asp-action="Delete" asp-route-id="@t.Id" class="btn btn-outline-secondary"> Finish Task</a> </td>
+
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+</div> *@
+
+@model IEnumerable<TaskItem>
+@{
+    ViewData["Title"] = "Project Tasks Index";
+}
+
+<partial name="_notifications" />
+
+<div class="container mt-4">
+    <h1 style="color: black; font-weight: bold;" class="mb-4">Project Tasks Index</h1>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            @* Strong border and visibility *@
+            <table class="table table-bordered border-dark mb-0">
+                <thead class="table-light">
+                    <tr style="color: black; border-bottom: 2px solid black;">
+                        <th class="fw-bold ps-3">Task Title</th>
+                        <th class="fw-bold">Description</th>
+                        <th class="fw-bold">Assigned User</th>
+                        <th class="fw-bold text-center">Admin Controls</th>
+                        <th class="fw-bold text-center">Workflow</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr>
+                            <td class="align-middle fw-bold ps-3" style="color: black;">@t.Title</td>
+                            <td class="align-middle" style="color: black;">@t.Description</td>
+                            <td class="align-middle" style="color: black;">@t.user?.FullName</td>
+
+                            <td class="text-center align-middle">
+                                <a asp-controller="TaskItems" asp-action="AdminEdit" asp-route-id="@t.Id"
+                                   class="btn btn-sm btn-outline-dark fw-bold">
+                                    Edit Task
+                                </a>
+                            </td>
+
+                            <td class="text-center align-middle">
+                                <a asp-controller="TaskItems" asp-action="Delete" asp-route-id="@t.Id"
+                                   class="btn btn-sm btn-dark fw-bold">
+                                    Finish Task
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

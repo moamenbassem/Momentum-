@@ -1,0 +1,54 @@
+﻿@model TaskItem
+@{
+    ViewData["Title"] = "New";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">Add task</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="New">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="projectId" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="form-label fw-bold"></label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter Task Title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label fw-bold"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Briefly describe the Task..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label fw-bold">Assign to user</label>
+                            <select asp-for="userId" class="form-select" asp-items="ViewBag.UserList">
+                                <option value="">-- Select User --</option>
+                            </select>
+                            <span asp-validation-for="userId" class="text-danger"></span>
+                            </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle"></i> Create Task
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+ <partial name="_ValidationScriptsPartial"></partial>
+}

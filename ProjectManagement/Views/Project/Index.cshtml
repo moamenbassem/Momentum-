@@ -1,0 +1,65 @@
+﻿
+@model IEnumerable<Project>
+@{
+    ViewData["Title"] = "Project Index";
+}
+
+<partial name="_notifications" />
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 style="color: black; font-weight: bold;">Project Management</h1>
+        <a class="btn btn-outline-dark fw-bold" asp-controller="Project" asp-action="New">
+            <i class="bi bi-plus-circle"></i> Add New Project
+        </a>
+    </div>
+
+    @* Strong border and shadow for visibility *@
+    <table class="table table-bordered border-dark shadow-sm">
+        <thead class="table-light">
+            <tr style="color: black; border-bottom: 2px solid black;">
+                <th class="ps-4 fw-bold">ID</th>
+                <th class="fw-bold">Project Name</th>
+                <th class="fw-bold">Created Date</th>
+                <th class="fw-bold text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="ps-4" style="color: black; vertical-align: middle;">@p.Id</td>
+                    <td style="color: black; vertical-align: middle; font-weight: bold;">@p.Name</td>
+                    <td style="color: black; vertical-align: middle;">@p.CreatedDate.ToString("MMM dd, yyyy")</td>
+                    <td class="text-center" style="vertical-align: middle;">
+                        @* Group 1: Project Management (Edit/Delete) *@
+                        <div class="btn-group me-2">
+                            <a class="btn btn-sm btn-outline-dark fw-bold"
+                               asp-controller="Project"
+                               asp-action="Edit"
+                               asp-route-Id="@p.Id">Edit project</a>
+
+                            <a class="btn btn-sm btn-outline-dark fw-bold"
+                               asp-controller="Project"
+                               asp-action="Delete"
+                               asp-route-Id="@p.Id">Delete project</a>
+                        </div>
+
+                        @* Group 2: Tasks (Add/View) *@
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-dark fw-bold"
+                               asp-controller="TaskItems"
+                               asp-action="New"
+                               asp-route-Id="@p.Id">Add Task</a>
+
+                            <a class="btn btn-sm btn-outline-dark fw-bold"
+                               asp-controller="TaskItems"
+                               asp-action="ProjectTasksIndex"
+                               asp-route-Id="@p.Id">View Tasks</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

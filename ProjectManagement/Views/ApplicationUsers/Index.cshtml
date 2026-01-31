@@ -1,0 +1,57 @@
+﻿@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Project Index";
+}
+
+<partial name="_notifications" />
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 style="color: black; font-weight: bold;">Users Management</h1>
+    </div>
+
+    @* Added shadow and border-dark for better visibility *@
+    <table class="table table-bordered border-dark shadow-sm">
+        <thead class="table-light">
+            <tr style="color: black; border-bottom: 2px solid black;">
+                <th class="fw-bold">Name</th>
+                <th class="fw-bold">Email</th>
+                <th class="fw-bold">Assigned Tasks</th>
+                <th class="fw-bold text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td style="color: black; vertical-align: middle;">@p.FullName</td>
+                    <td style="color: black; vertical-align: middle;">@p.Email</td>
+                    <td style="color: black; vertical-align: middle;">
+                        @if (p.taskItems != null && p.taskItems.Any())
+                        {
+                            @foreach (var task in p.taskItems)
+                            {
+                                <div class="mb-1">
+                                    - @task.Title
+                                    @* Status with unique yellow color *@
+                                    <span class="badge bg-warning text-dark ml-1" style="font-size: 0.85em;">
+                                        @task.Status
+                                    </span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted italic">No tasks found</span>
+                        }
+                    </td>
+                    <td class="text-center" style="vertical-align: middle;">
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-dark fw-bold" asp-controller="ApplicationUsers" asp-action="Delete" asp-route-Id="@p.Id">Delete User</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

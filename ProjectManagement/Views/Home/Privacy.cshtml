@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-dark shadow-sm">
+                <div class="card-header bg-light border-dark" style="border-bottom: 2px solid black;">
+                    <h1 class="h3 mb-0 fw-bold" style="color: black;">@ViewData["Title"]</h1>
+                </div>
+                <div class="card-body" style="color: black; line-height: 1.6;">
+                    <p class="text-muted">Last updated: January 2026</p>
+
+                    <h4 class="fw-bold mt-4">1. Data Collection</h4>
+                    <p>
+                        We collect the <strong>Full Name</strong> and <strong>Email Address</strong> of registered users
+                        to facilitate task assignment and internal communications.
+                    </p>
+
+                    <h4 class="fw-bold mt-4">2. Task & Project Data</h4>
+                    <p>
+                        Project details and task descriptions are stored for operational purposes. When a user account
+                        is removed, all associated tasks are reassigned to a fallback administrator to maintain
+                        data integrity.
+                    </p>
+
+                    <h4 class="fw-bold mt-4">3. Security Measures</h4>
+                    <p>
+                        Our system utilizes <strong>ASP.NET Core Identity</strong> for encrypted password storage
+                        and role-based access control (RBAC). Only authorized Administrators can modify user
+                        account details.
+                    </p>
+
+                    <div class="mt-5 p-3 bg-light border border-dark rounded">
+                        <p class="mb-0 small italic">
+                            By using this system, you agree to the internal data handling policies established by the
+                            Project Management Office.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
